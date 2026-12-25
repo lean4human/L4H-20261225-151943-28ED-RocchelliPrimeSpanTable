@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Primes p preceded and followed by primes",
+      "id": "primes",
+      "lean_fragment": "q.Prime ∧ p.Prime ∧ r.Prime ∧ q < p ∧ p < r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(k-1)",
+      "id": "left",
+      "lean_fragment": "∀ m : ℕ, q < m → m < p → ¬ m.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(k+1)",
+      "id": "right",
+      "lean_fragment": "∀ m : ℕ, p < m → m < r → ¬ m.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(k+1) - prime(k-1) < 2*log(prime(k))",
+      "id": "threshold",
+      "lean_fragment": "(r : ℝ) - (q : ℝ) < 2 * Real.log (p : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "41,43,59,61,71,73,101,103,107,109,137,151,163,167,179,193,197,227,",
+      "id": "row0",
+      "lean_fragment": "41,43,59,61,71,73,101,103,107,109,137,151,163,167,179,193,197,227,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "229,233,239,269,271,277,281,311,313,349,353,379,383,419,421,431,433,",
+      "id": "row1",
+      "lean_fragment": "229,233,239,269,271,277,281,311,313,349,353,379,383,419,421,431,433,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "439,443,457,461,463,487,491,499,503,563,569,571,593,599,601,607,613,617,641,643,647,653",
+      "id": "row2",
+      "lean_fragment": "439,443,457,461,463,487,491,499,503,563,569,571,593,599,601,607,613,617,641,643,647,653",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "%S A381850 41,43,59,61,71,73,101,103,107,109,137,151,163,167,179,193,197,227,\n%T A381850 229,233,239,269,271,277,281,311,313,349,353,379,383,419,421,431,433,\n%U A381850 439,443,457,461,463,487,491,499,503,563,569,571,593,599,601,607,613,617,641,643,647,653",
+      "id": "length",
+      "lean_fragment": "rocSpanList.length = 57",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "641,643,647,653",
+      "id": "increasing",
+      "lean_fragment": "i < j → j < 57 → rocSpanList.getD i 0 < rocSpanList.getD j 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "643,647,653",
+      "id": "complete",
+      "lean_fragment": "∀ p : ℕ, p ∈ rocSpanList ↔ p ≤ 653 ∧ rocShortSpan p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d1591f44d1427c0d0abc698a5c5cee614aa2eaf3",
+  "reading": {
+    "en": {
+      "contribution": "An exact initial list checks the strict threshold and rules out omissions between successive terms.",
+      "credit": "Alain Rocchelli supplied the original list. Jakub Buczak shortened the displayed prefix. Robert Israel supplied the extended table and Maple search. Stefano Spezia contributed a Mathematica filter. A later note by ckpxgfnksd-max reports independent computations covering the printed list.",
+      "motivation": "Which primes through the last printed term pass the test on their two immediate neighbors?",
+      "statement": "Let $q<p<r$ be three consecutive primes in increasing order. Select the middle prime $p$ exactly when $r-q<2\\log p$, where $\\log$ is the natural logarithm. Exclude $2$, which has no preceding prime.\n\nThe following are exactly the $57$ selected primes $p\\le653$, in increasing order.\n\n$41, 43, 59, 61, 71, 73, 101, 103, 107, 109$  \n$137, 151, 163, 167, 179, 193, 197, 227, 229, 233$  \n$239, 269, 271, 277, 281, 311, 313, 349, 353, 379$  \n$383, 419, 421, 431, 433, 439, 443, 457, 461, 463$  \n$487, 491, 499, 503, 563, 569, 571, 593, 599, 601$  \n$607, 613, 617, 641, 643, 647, 653$",
+      "title": "Initial primes with a short span between their neighbors"
+    },
+    "zh": {
+      "contribution": "精确的初表既能检验严格不等式，也能检查相邻两项之间有没有遗漏。",
+      "credit": "Alain Rocchelli 给出原始数表，Jakub Buczak 缩短了展示范围。Robert Israel 提供扩展表和 Maple 程序，Stefano Spezia 提供 Mathematica 筛选程序。ckpxgfnksd-max 随后报告了覆盖原表的独立复算。",
+      "motivation": "到原文所列的最后一项为止，哪些素数的两个紧邻素数满足这个条件？",
+      "statement": "设 $q<p<r$ 为从小到大排列的三个连续素数。当且仅当 $r-q<2\\log p$ 时选取中间的素数 $p$，其中 $\\log$ 为自然对数。素数 $2$ 没有前一个素数，故排除。\n\n满足 $p\\le653$ 的入选素数恰好有 $57$ 个，按从小到大排列如下。\n\n$41, 43, 59, 61, 71, 73, 101, 103, 107, 109$  \n$137, 151, 163, 167, 179, 193, 197, 227, 229, 233$  \n$239, 269, 271, 277, 281, 311, 313, 349, 353, 379$  \n$383, 419, 421, 431, 433, 439, 443, 457, 461, 463$  \n$487, 491, 499, 503, 563, 569, 571, 593, 599, 601$  \n$607, 613, 617, 641, 643, 647, 653$",
+      "title": "左右相邻素数之差较小的素数初表"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-151943-28ED-RocchelliPrimeSpanTable",
+  "review_scope": {
+    "boundary_cases": "The prime two has no predecessor. The upper endpoint belongs to the range and may use its successor outside the range.",
+    "correspondence": {
+      "conclusion": "The list has fifty seven terms in strictly increasing order and consists of all selected primes through six hundred fifty three.",
+      "correspondence": "The two intervals contain no prime in their interiors. The values are compared as real numbers. Length, strict order and the membership equivalence fix the complete list through the final value.",
+      "definitions": "Take three consecutive primes in increasing order. Compare the span from first to last with twice the natural logarithm of the middle prime, using a strict inequality.",
+      "hypotheses": "All primes through the last printed value, with their actual neighbors.",
+      "reviewer": "site-review-l5L5qU_s8CfVUuMsMFOthdcQn3PrTeRC79wbyfLhoI8",
+      "scope": "The prime two has no predecessor. The upper endpoint belongs to the range and may use its successor outside the range.",
+      "source_statement": "Let $q<p<r$ be three consecutive primes in increasing order. Select the middle prime $p$ exactly when $r-q<2\\log p$, where $\\log$ is the natural logarithm. Exclude $2$, which has no preceding prime.\n\nThe following are exactly the $57$ selected primes $p\\le653$, in increasing order.\n\n$41, 43, 59, 61, 71, 73, 101, 103, 107, 109$  \n$137, 151, 163, 167, 179, 193, 197, 227, 229, 233$  \n$239, 269, 271, 277, 281, 311, 313, 349, 353, 379$  \n$383, 419, 421, 431, 433, 439, 443, 457, 461, 463$  \n$487, 491, 499, 503, 563, 569, 571, 593, 599, 601$  \n$607, 613, 617, 641, 643, 647, 653$"
+    },
+    "dependencies": "Consecutive primes, natural logarithms, order, lists, enumeration, prime counts and real limits.",
+    "domains": "Take three consecutive primes in increasing order. Compare the span from first to last with twice the natural logarithm of the middle prime, using a strict inequality.",
+    "nonvacuity": "The consecutive primes thirty seven, forty one and forty three give the first selected term.",
+    "preparer": "site-publication-d1591f44d1427c0d0abc698a5c5cee614aa2eaf3",
+    "reviewer": "site-review-l5L5qU_s8CfVUuMsMFOthdcQn3PrTeRC79wbyfLhoI8",
+    "source_sha256": "683513b9eb249df1268d4f48f881fbfd559f11a308581af69526025002e1e8b4",
+    "target_digest": "9a78354bd3346c9396befb03cf02a67cc219fae76d4b6bc914f3a59d26b9499d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Rocchelli"
+    ],
+    "locator": "Alain Rocchelli, OEIS A381850, revision forty, lines two to six, printed initial terms and membership condition.",
+    "path": "README.md",
+    "prior_credit": "Alain Rocchelli supplied the original list. Jakub Buczak shortened the displayed prefix. Robert Israel supplied the extended table and Maple search. Stefano Spezia contributed a Mathematica filter. A later note by ckpxgfnksd-max reports independent computations covering the printed list.",
+    "revision": "d1591f44d1427c0d0abc698a5c5cee614aa2eaf3",
+    "sha256": "683513b9eb249df1268d4f48f881fbfd559f11a308581af69526025002e1e8b4"
+  },
+  "source_digest": "683513b9eb249df1268d4f48f881fbfd559f11a308581af69526025002e1e8b4",
+  "sources": {
+    "README.md": {
+      "sha256": "683513b9eb249df1268d4f48f881fbfd559f11a308581af69526025002e1e8b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.NumberTheory.PrimeCounting\n\ndef rocSpanTriple (q p r : ℕ) : Prop :=\n  q.Prime ∧ p.Prime ∧ r.Prime ∧ q < p ∧ p < r ∧\n  (∀ m : ℕ, q < m → m < p → ¬ m.Prime) ∧\n  (∀ m : ℕ, p < m → m < r → ¬ m.Prime)\n\ndef rocShortSpan (p : ℕ) : Prop :=\n  ∃ q r : ℕ, rocSpanTriple q p r ∧\n    (r : ℝ) - (q : ℝ) < 2 * Real.log (p : ℝ)\n\ndef rocSpanList : List ℕ :=\n  [41,43,59,61,71,73,101,103,107,109,137,151,163,167,179,193,197,227,\n   229,233,239,269,271,277,281,311,313,349,353,379,383,419,421,431,433,\n   439,443,457,461,463,487,491,499,503,563,569,571,593,599,601,607,613,617,641,643,647,653]\n\ndef wishpool_target_prop : Prop :=\n  rocSpanList.length = 57 ∧\n  (∀ i j : ℕ, i < j → j < 57 → rocSpanList.getD i 0 < rocSpanList.getD j 0) ∧\n  (∀ p : ℕ, p ∈ rocSpanList ↔ p ≤ 653 ∧ rocShortSpan p)\n",
+    "state": "preparing",
+    "target_digest": "9a78354bd3346c9396befb03cf02a67cc219fae76d4b6bc914f3a59d26b9499d"
+  },
+  "target_id": "proposition"
+}

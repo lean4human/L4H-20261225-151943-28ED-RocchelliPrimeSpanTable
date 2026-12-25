@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime two cannot be a center because no smaller natural prime exists.",
+      "clause": "primes",
+      "conclusion": "These conjuncts give an increasing triple centered on the claimed member.",
+      "definitions": "All three entries are natural primes and their order is strict on both sides.",
+      "dependencies": "The standard natural primality predicate supplies the usual prime convention.",
+      "hypotheses": "Primality and strict order precede the two no intermediate prime conditions.",
+      "nonvacuity": "The consecutive primes thirty seven, forty one and forty three supply a triple.",
+      "quantifiers": "For each candidate center the definition asks for two natural number neighbors.",
+      "scope_and_credit": "This is the membership convention on lines five and six of Rocchelli's entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are excluded from the universal test and remain prime themselves.",
+      "clause": "left",
+      "conclusion": "The clause disallows a skipped prime while allowing composites between the endpoints.",
+      "definitions": "The left neighbor is the immediate predecessor among the increasing primes.",
+      "dependencies": "Together with strict order and primality this identifies the unique predecessor.",
+      "hypotheses": "Strictly greater than the first prime and strictly below the center are both required.",
+      "nonvacuity": "There is no prime strictly between thirty seven and forty one.",
+      "quantifiers": "The left exclusion ranges over every natural number between the first and middle entries.",
+      "scope_and_credit": "The preceding prime is exactly the previous index in line six of the original.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor is required even when it exceeds the bound on the center.",
+      "clause": "right",
+      "conclusion": "Any larger proposed neighbor with a prime before it violates this universal clause.",
+      "definitions": "The last entry is the immediate successor in the increasing sequence of primes.",
+      "dependencies": "This clause uses the right order conjunct and the usual natural prime predicate.",
+      "hypotheses": "The center and last entry are already prime and strictly increasing.",
+      "nonvacuity": "Forty two is the only integer between forty one and forty three and is composite.",
+      "quantifiers": "The right exclusion ranges over every natural number strictly between center and last entry.",
+      "scope_and_credit": "The next prime in line six is the successor, without an extra cutoff on it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Potential equality is excluded by the strict sign, just as in the source.",
+      "clause": "threshold",
+      "conclusion": "The strict upper bound includes precisely spans smaller than twice the natural logarithm.",
+      "definitions": "The difference uses the outer primes and the natural logarithm uses the center.",
+      "dependencies": "Monotonicity of the real exponential converts the comparison to an exact integer threshold test.",
+      "hypotheses": "The three integer primes are cast to reals before subtraction and logarithm.",
+      "nonvacuity": "A span of six fails at nineteen and succeeds at forty one.",
+      "quantifiers": "Each candidate center uses the real span test after its two neighbors have been found.",
+      "scope_and_credit": "Lines five and six state the span rule, and lines ten and eleven check its direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are forty one through two hundred twenty seven, without duplication at a row transition.",
+      "clause": "row0",
+      "conclusion": "All eighteen integers in this row match both the proposed list and independent prime enumeration.",
+      "definitions": "The 0 block of displayed data lists forty one through two hundred twenty seven in order.",
+      "dependencies": "Membership was checked by sieving successive primes and enclosing each exponential threshold.",
+      "hypotheses": "The entries are transcribed from the same fixed revision as the span predicate.",
+      "nonvacuity": "Every entry was independently selected by the exact neighbor span test.",
+      "quantifiers": "This row contributes a fixed block of listed terms, with no additional parameter.",
+      "scope_and_credit": "This is one of the three source rows, rather than a separate infinite theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are two hundred twenty nine through four hundred thirty three, without duplication at a row transition.",
+      "clause": "row1",
+      "conclusion": "All seventeen integers in this row match both the proposed list and independent prime enumeration.",
+      "definitions": "The 1 block of displayed data lists two hundred twenty nine through four hundred thirty three in order.",
+      "dependencies": "Membership was checked by sieving successive primes and enclosing each exponential threshold.",
+      "hypotheses": "The entries are transcribed from the same fixed revision as the span predicate.",
+      "nonvacuity": "Every entry was independently selected by the exact neighbor span test.",
+      "quantifiers": "This row contributes a fixed block of listed terms, with no additional parameter.",
+      "scope_and_credit": "This is one of the three source rows, rather than a separate infinite theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are four hundred thirty nine through six hundred fifty three, without duplication at a row transition.",
+      "clause": "row2",
+      "conclusion": "All twenty two integers in this row match both the proposed list and independent prime enumeration.",
+      "definitions": "The 2 block of displayed data lists four hundred thirty nine through six hundred fifty three in order.",
+      "dependencies": "Membership was checked by sieving successive primes and enclosing each exponential threshold.",
+      "hypotheses": "The entries are transcribed from the same fixed revision as the span predicate.",
+      "nonvacuity": "Every entry was independently selected by the exact neighbor span test.",
+      "quantifiers": "This row contributes a fixed block of listed terms, with no additional parameter.",
+      "scope_and_credit": "This is one of the three source rows, rather than a separate infinite theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final row is included through its last entry, six hundred fifty three.",
+      "clause": "length",
+      "conclusion": "The stated length is fifty seven and follows from the printed row counts.",
+      "definitions": "List length counts every literal entry in the three consecutive printed rows.",
+      "dependencies": "The claim requires reading and counting the source data, with no statistical assumption.",
+      "hypotheses": "The list is the concatenation of the three source rows in source order.",
+      "nonvacuity": "The three rows have eighteen, seventeen and twenty two entries, respectively.",
+      "quantifiers": "The length assertion concerns the entire fixed list, independent of the candidate variable.",
+      "scope_and_credit": "The count describes the displayed prefix and makes no claim about later terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index bound excludes the default value of an out of range list lookup.",
+      "clause": "increasing",
+      "conclusion": "The comparison rules out duplicates and enforces the displayed increasing order.",
+      "definitions": "The Lean lookup reads the list at indices starting at zero for this internal assertion.",
+      "dependencies": "The length clause ensures the index bound covers every pair and the printed list fixes each value.",
+      "hypotheses": "The first index is smaller than the second and the second is below the certified length.",
+      "nonvacuity": "The first two entries are forty one and forty three, in that order.",
+      "quantifiers": "For each pair of valid natural indices the earlier listed value is strictly smaller.",
+      "scope_and_credit": "The ordering concerns the frozen printed prefix, not the unanswered limiting question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six hundred fifty three is included and centers beyond it are outside the prefix.",
+      "clause": "complete",
+      "conclusion": "The two implications exclude both omissions below the cutoff and spurious entries.",
+      "definitions": "Listed membership is compared to the cutoff together with the immediate neighbor predicate.",
+      "dependencies": "The exact prime sieve and rational exponential bounds check every eligible center and its neighbors.",
+      "hypotheses": "Only the center is bounded by six hundred fifty three, leaving the successor unrestricted.",
+      "nonvacuity": "The independently checked first included center is forty one and the last is six hundred fifty three.",
+      "quantifiers": "Every natural candidate is tested in both directions of the membership equivalence.",
+      "scope_and_credit": "This formalizes completeness of the source rows through their last value, beyond testing individual examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "050e6a39c155cf4f35fcc6beeb94b063df8bb1455ef120f78c485c96dba6582a",
+  "repository": "lean4human/L4H-20261225-151943-28ED-RocchelliPrimeSpanTable",
+  "reviewer_operation": "site-review-l5L5qU_s8CfVUuMsMFOthdcQn3PrTeRC79wbyfLhoI8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks prime order and both immediate neighbors, the strict natural logarithm threshold, all three printed rows, their total length and order, and completeness in both directions through their final center. An independent exact enumeration verified the list including the final center and its successor.",
+  "source_digest": "683513b9eb249df1268d4f48f881fbfd559f11a308581af69526025002e1e8b4",
+  "target_id": "proposition"
+}
